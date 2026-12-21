@@ -1,0 +1,95 @@
+:root {
+  --bg-canvas: #faf8f5;
+  --bg-card: #ffffff;
+  --bg-subtle: #f3efe9;
+  --border: #e6e0d6;
+  --ink: #18181b;
+  --ink-secondary: #52525b;
+  --ink-muted: #71717a;
+  --crimson: #c81e3a;
+  --crimson-hover: #a6162e;
+  --shadow: 0 1px 3px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.03);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-crimson { background: var(--crimson); color: #ffffff; }
+.btn-crimson:hover:not(:disabled) { background: var(--crimson-hover); }
+.btn-outline { background: #ffffff; color: var(--ink); border-color: var(--border); }
+.btn-outline:hover:not(:disabled) { background: var(--bg-subtle); }
+.btn-confirm { background: #047857; color: #ffffff; }
+.btn-confirm:hover:not(:disabled) { background: #065f46; }
+
+.tab-group {
+  display: inline-flex;
+  background: var(--bg-subtle);
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  padding: 6px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.08);
+}
+
+.seat-btn {
+  width: 34px;
+  height: 30px;
+  border-radius: 7px 7px 4px 4px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid #d6cfc4;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.seat-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
