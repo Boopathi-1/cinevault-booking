@@ -29,7 +29,8 @@ export function createCineVaultServer(options?: {
   dbPath?: string;
   holdTtlSeconds?: number;
 }): CineVaultServer {
-  const dbPath = options?.dbPath ?? process.env.DATABASE_PATH ?? "./data/cinevault.db";
+  const defaultDb = process.env.VERCEL ? "/tmp/cinevault.db" : "./data/cinevault.db";
+  const dbPath = options?.dbPath ?? process.env.DATABASE_PATH ?? defaultDb;
   const holdTtl = options?.holdTtlSeconds ?? Number(process.env.SEAT_HOLD_TTL_SECONDS || 300);
 
   const db = createDatabase(dbPath);
@@ -66,6 +67,7 @@ export function createCineVaultServer(options?: {
   const sweepTimer = setInterval(() => {
     service.purgeExpiredLocks();
   }, 5000);
+  sweepTimer.unref();
 
   app.get("/api/health", (_req, res) => {
     res.json({ status: "ok", holdTtlSeconds: holdTtl });

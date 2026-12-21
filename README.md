@@ -1,5 +1,7 @@
 # CineVault — Intermediate-to-Advanced Movie Theater Ticket Booking Platform
 
+**Live Demo:** https://cinevault-booking.vercel.app
+
 A full-stack **Movie Theater Ticket Booking System** engineered with **Node.js + TypeScript**, **Express**, **WebSockets (`ws`)**, **ACID SQLite transactions (`node:sqlite`)**, and a **React + TypeScript** interactive cinema UI.
 
 ## Architecture

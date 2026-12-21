@@ -134,7 +134,11 @@ function BookingSessionPane({
     loadSeats(selectedShow.showtime_id, token);
 
     const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
+    let wsOpen = false;
     const ws = new WebSocket(`${proto}//${window.location.host}/ws?showtimeId=${selectedShow.showtime_id}`);
+    ws.onopen = () => {
+      wsOpen = true;
+    };
     ws.onmessage = (evt) => {
       try {
         const parsed = JSON.parse(evt.data);
@@ -142,7 +146,14 @@ function BookingSessionPane({
       } catch {}
       loadSeats(selectedShow.showtime_id, token);
     };
-    return () => ws.close();
+    // Graceful polling fallback when hosted on stateless serverless (no persistent WS)
+    const poll = setInterval(() => {
+      if (!wsOpen) loadSeats(selectedShow.showtime_id, token);
+    }, 2500);
+    return () => {
+      clearInterval(poll);
+      ws.close();
+    };
   }, [selectedShow?.showtime_id, token]);
 
   useEffect(() => {
